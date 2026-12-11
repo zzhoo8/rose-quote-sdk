@@ -18,7 +18,7 @@ class Transaction(BaseModel):
 
     time: Annotated[Optional[Any], Field(default=None, description='时间 (分、秒)')]
     price: Annotated[Optional[Decimal], Field(default=None, description='成交价格')]
-    volume: Annotated[Optional[int], Field(default=None, description='成交量')]
+    volume: Annotated[Optional[int], Field(default=None, description='成交量(股)')]
     action: Annotated[Optional[str], Field(default=None, description='方向 (B买/S卖)')]
     amount: Annotated[Optional[Decimal], Field(default=None, description='成交金额')]
 
@@ -42,9 +42,9 @@ class Quote(BaseModel):
     average: Annotated[Optional[Decimal], Field(default=None, description='均价')]
     limit_up: Annotated[Optional[Decimal], Field(default=None, description='涨停价')]
     limit_down: Annotated[Optional[Decimal], Field(default=None, description='跌停价')]
-    bid_volume: Annotated[Optional[int], Field(default=None, description='内盘')]
-    ask_volume: Annotated[Optional[int], Field(default=None, description='外盘')]
-    volume: Annotated[Optional[int], Field(default=None, description='成交量(手),对于港股是股')]
+    bid_volume: Annotated[Optional[int], Field(default=None, description='内盘(股)')]
+    ask_volume: Annotated[Optional[int], Field(default=None, description='外盘(股)')]
+    volume: Annotated[Optional[int], Field(default=None, description='成交量(股)')]
     quantity_relative_ratio: Annotated[Optional[Decimal], Field(default=None, description='量比')]
     committee: Annotated[Optional[Decimal], Field(default=None, description='委比')]
     amount: Annotated[Optional[Decimal], Field(default=None, description='成交额')]
@@ -64,11 +64,11 @@ class Quote(BaseModel):
     bid4: Annotated[Optional[Decimal], Field(default=None, description='买四价')]
     bid5: Annotated[Optional[Decimal], Field(default=None, description='买五价')]
 
-    bid1_volume: Annotated[Optional[int], Field(default=None, description='买一量')]
-    bid2_volume: Annotated[Optional[int], Field(default=None, description='买二量')]
-    bid3_volume: Annotated[Optional[int], Field(default=None, description='买三量')]
-    bid4_volume: Annotated[Optional[int], Field(default=None, description='买四量')]
-    bid5_volume: Annotated[Optional[int], Field(default=None, description='买五量')]
+    bid1_volume: Annotated[Optional[int], Field(default=None, description='买一量(股)')]
+    bid2_volume: Annotated[Optional[int], Field(default=None, description='买二量(股)')]
+    bid3_volume: Annotated[Optional[int], Field(default=None, description='买三量(股)')]
+    bid4_volume: Annotated[Optional[int], Field(default=None, description='买四量(股)')]
+    bid5_volume: Annotated[Optional[int], Field(default=None, description='买五量(股)')]
 
     # ----- 委卖盘口 (Ask 1~5) -----
     ask1: Annotated[Optional[Decimal], Field(default=None, description='卖一价')]
@@ -77,11 +77,11 @@ class Quote(BaseModel):
     ask4: Annotated[Optional[Decimal], Field(default=None, description='卖四价')]
     ask5: Annotated[Optional[Decimal], Field(default=None, description='卖五价')]
 
-    ask1_volume: Annotated[Optional[int], Field(default=None, description='卖一量')]
-    ask2_volume: Annotated[Optional[int], Field(default=None, description='卖二量')]
-    ask3_volume: Annotated[Optional[int], Field(default=None, description='卖三量')]
-    ask4_volume: Annotated[Optional[int], Field(default=None, description='卖四量')]
-    ask5_volume: Annotated[Optional[int], Field(default=None, description='卖五量')]
+    ask1_volume: Annotated[Optional[int], Field(default=None, description='卖一量(股)')]
+    ask2_volume: Annotated[Optional[int], Field(default=None, description='卖二量(股)')]
+    ask3_volume: Annotated[Optional[int], Field(default=None, description='卖三量(股)')]
+    ask4_volume: Annotated[Optional[int], Field(default=None, description='卖四量(股)')]
+    ask5_volume: Annotated[Optional[int], Field(default=None, description='卖五量(股)')]
 
     datetime: Annotated[Optional[str], Field(default=None, description='行情时间')]
     transactions: Annotated[list[Transaction], Field(default_factory=list, description='逐笔成交记录')]
