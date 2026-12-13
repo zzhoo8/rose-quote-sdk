@@ -10,7 +10,7 @@ with open(file='dependence/requirements.txt', mode='r', encoding='utf-8') as f:
 
 setup(
     name='rose-quote-sdk',
-    version='1.3.1',
+    version='1.3.2',
     description='阿里云市场行情数据 Python SDK',
     long_description_content_type="text/markdown",
     readme={"content-type": "text/markdown", "file": "README.md"},
